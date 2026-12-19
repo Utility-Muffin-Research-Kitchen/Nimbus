@@ -1,7 +1,7 @@
 # Nimbus MLP1 cross-build. Runs inside the mlp1-toolchain container with the UMRK
 # workspace mounted at /workspace (Nimbus, Catastrophe as siblings). cJSON is
 # vendored in this repo and #included directly by main.c (single translation unit).
-TC       := /opt/mlp1-toolchain
+TC       := $(or $(TOOLCHAIN_DIR),/opt/mlp1-toolchain)
 CC       := $(TC)/bin/aarch64-buildroot-linux-gnu-gcc
 SYSROOT  := $(TC)/aarch64-buildroot-linux-gnu/sysroot
 APP      ?= /workspace/Nimbus
