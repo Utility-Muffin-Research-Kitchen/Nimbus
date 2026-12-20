@@ -4,7 +4,7 @@
 
 # Nimbus
 
-**A big, glanceable weather app for [Leaf](https://leaf.game) on the Miniloong Pocket 1.**
+**A big, glanceable weather app for [Leaf](https://leaf.game) on Miniloong Pocket 1 and RG DS Plus.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Latest release](https://img.shields.io/github/v/release/Utility-Muffin-Research-Kitchen/Nimbus?display_name=tag&color=2ea44f)](https://github.com/Utility-Muffin-Research-Kitchen/Nimbus/releases/latest)
@@ -53,10 +53,13 @@ no API key**. It just works on first launch.
 
 ## Install
 
-Nimbus is a standalone Leaf app. From the
+Nimbus is a standalone Leaf app for Miniloong Pocket 1 (`mlp1` on stock
+firmware, `mlp1-xylem` on Leaf 1.0 for xylem) and RG DS Plus (`rgdsplus-xylem`
+on Leaf 1.0 for xylem). From the
 [latest release](https://github.com/Utility-Muffin-Research-Kitchen/Nimbus/releases/latest),
-download `Nimbus.pak.zip`, unzip it, and copy the `Nimbus.pak` folder into
-`Apps/mlp1/` on your Leaf SD card. It then appears under **Apps → Nimbus**.
+download the zip for your platform (`Nimbus.<platform>.pak.zip`), unzip it, and
+copy `Nimbus.pak` into `Apps/<platform>/` on your primary card. Open **Apps >
+Nimbus** to launch it.
 
 ## Build
 
@@ -64,9 +67,22 @@ download `Nimbus.pak.zip`, unzip it, and copy the `Nimbus.pak` folder into
 # Desktop dev build (sibling ../Catastrophe + Homebrew SDL2 + libcurl)
 make native && make run-native
 
-# Device build — aarch64 via the Leaf Docker toolchain -> build/mlp1/package/Nimbus.pak
-make package-mlp1
+# Offline checks (shell syntax, version parity, xylem staging)
+make check
+
+# Device packages -> build/<platform>/package/Nimbus.pak
+make package-platform PLATFORM=mlp1
+make package-platform PLATFORM=mlp1-xylem
+make package-platform PLATFORM=rgdsplus-xylem
+
+# Build and zip all three packages under dist/ with SHA-256 sums
+make dist-pakrat
 ```
+
+The xylem targets build in the pinned Docker toolchain (`XYLEM_IMAGE`) and
+fetch the pinned Catastrophe commit into `build/deps/Catastrophe`. Set
+`CATASTROPHE_DIR` or `XYLEM_IMAGE` to override them. The `mlp1` target keeps
+using `scripts/build-mlp1.sh` and your sibling `../Catastrophe` checkout.
 
 The app icon is regenerated from source assets with
 [`scripts/make-icon.py`](scripts/make-icon.py).

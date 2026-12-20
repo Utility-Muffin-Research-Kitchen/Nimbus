@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "org.umrk.nimbus",
+  "name": "Nimbus",
+  "summary": "Glanceable weather app for Leaf with keyless Open-Meteo forecasts.",
+  "description": "Shows current conditions, a 3-day forecast, an hourly timeline, and sun and moon details with oversized type and weather glyphs that match your Leaf theme. Uses Open-Meteo with no account or API key.",
+  "author": "Geekstrada",
+  "repo_url": "https://github.com/Utility-Muffin-Research-Kitchen/Nimbus",
+  "categories": ["tools", "weather"],
+  "leaf": {
+    "packages": [
+      {
+        "platform": "mlp1",
+        "version": "0.2.0",
+        "artifact_name": "Nimbus.mlp1.pak.zip",
+        "install_name": "Nimbus.pak",
+        "runtime_manifest_path": "pak.json",
+        "package_dir": "build/mlp1/package/Nimbus.pak",
+        "build_command": ["make", "package-platform", "PLATFORM=mlp1"]
+      },
+      {
+        "platform": "mlp1-xylem",
+        "version": "0.2.0",
+        "artifact_name": "Nimbus.mlp1-xylem.pak.zip",
+        "install_name": "Nimbus.pak",
+        "runtime_manifest_path": "pak.json",
+        "package_dir": "build/mlp1-xylem/package/Nimbus.pak",
+        "build_command": ["make", "package-platform", "PLATFORM=mlp1-xylem"]
+      },
+      {
+        "platform": "rgdsplus-xylem",
+        "version": "0.2.0",
+        "artifact_name": "Nimbus.rgdsplus-xylem.pak.zip",
+        "install_name": "Nimbus.pak",
+        "runtime_manifest_path": "pak.json",
+        "package_dir": "build/rgdsplus-xylem/package/Nimbus.pak",
+        "build_command": ["make", "package-platform", "PLATFORM=rgdsplus-xylem"]
+      }
+    ]
+  }
+}
