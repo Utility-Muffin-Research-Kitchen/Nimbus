@@ -106,11 +106,6 @@ package-mlp1-xylem package-rgdsplus-xylem: package-%: $(BUILD_DIR)/%/bin/$(APP_N
 	@python3 scripts/check-package.py "$(BUILD_DIR)/$*/package/$(PAK_NAME).pak"
 	@echo "=== Packaged: $(BUILD_DIR)/$*/package/$(PAK_NAME).pak ==="
 
-dist/$(PAK_NAME).mlp1.pak.zip: package-mlp1
-	@mkdir -p dist
-	@rm -f "$@"
-	cd "$(BUILD_DIR)/mlp1/package" && zip -Xqr "../../../$@" "$(PAK_NAME).pak"
-
 dist/$(PAK_NAME).mlp1-xylem.pak.zip: package-mlp1-xylem
 	@mkdir -p dist
 	@rm -f "$@"
@@ -121,7 +116,8 @@ dist/$(PAK_NAME).rgdsplus-xylem.pak.zip: package-rgdsplus-xylem
 	@rm -f "$@"
 	cd "$(BUILD_DIR)/rgdsplus-xylem/package" && zip -Xqr "../../../$@" "$(PAK_NAME).pak"
 
-dist-pakrat: dist/$(PAK_NAME).mlp1.pak.zip dist/$(PAK_NAME).mlp1-xylem.pak.zip dist/$(PAK_NAME).rgdsplus-xylem.pak.zip
+# What a release publishes. The stock package is no longer released.
+dist-pakrat: dist/$(PAK_NAME).mlp1-xylem.pak.zip dist/$(PAK_NAME).rgdsplus-xylem.pak.zip
 	@shasum -a 256 $^
 
 check:
@@ -134,5 +130,5 @@ help:
 	@echo "make native       desktop dev build (sibling Catastrophe + brew SDL2)"
 	@echo "make run-native   build + run the desktop dev build"
 	@echo "make package-platform PLATFORM=mlp1|mlp1-xylem|rgdsplus-xylem"
-	@echo "make dist-pakrat  build and zip all three platform packages"
+	@echo "make dist-pakrat  build and zip the two packages of a release"
 	@echo "make check        validate scripts, metadata parity, and xylem staging"
