@@ -20,7 +20,7 @@ assert src_match and src_match.group(1) == pak_version, (pak_version, src_match)
 
 pakrat = json.loads((root / 'pakrat.json').read_text())
 packages = pakrat['leaf']['packages']
-assert [p['platform'] for p in packages] == ['mlp1', 'mlp1-xylem', 'rgdsplus-xylem']
+assert [p['platform'] for p in packages] == ['mlp1-xylem', 'rgdsplus-xylem']
 assert {p['version'] for p in packages} == {pak_version}
 for pkg in packages:
     plat = pkg['platform']

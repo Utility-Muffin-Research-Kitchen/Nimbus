@@ -53,13 +53,20 @@ no API key**. It just works on first launch.
 
 ## Install
 
-Nimbus is a standalone Leaf app for Miniloong Pocket 1 (`mlp1` on stock
-firmware, `mlp1-xylem` on Leaf 1.0 for xylem) and RG DS Plus (`rgdsplus-xylem`
-on Leaf 1.0 for xylem). From the
+Nimbus is a standalone app for Leaf 1.0 on the Miniloong Pocket 1 and the RG DS
+Plus. From the
 [latest release](https://github.com/Utility-Muffin-Research-Kitchen/Nimbus/releases/latest),
-download the zip for your platform (`Nimbus.<platform>.pak.zip`), unzip it, and
-copy `Nimbus.pak` into `Apps/<platform>/` on your primary card. Open **Apps >
-Nimbus** to launch it.
+download the zip for your device, unzip it, and copy `Nimbus.pak` to your primary
+card:
+
+| Device | File | Folder |
+| --- | --- | --- |
+| Miniloong Pocket 1 | `Nimbus.mlp1-xylem.pak.zip` | `Apps/mlp1/` |
+| RG DS Plus | `Nimbus.rgdsplus-xylem.pak.zip` | `Apps/rgdsplus/` |
+
+Open **Apps > Nimbus** to launch it. Leaf 0.14 gets no more updates; its last
+version of Nimbus is
+[0.2.0](https://github.com/Utility-Muffin-Research-Kitchen/Nimbus/releases/tag/v0.2.0).
 
 ## Build
 
@@ -75,7 +82,7 @@ make package-platform PLATFORM=mlp1
 make package-platform PLATFORM=mlp1-xylem
 make package-platform PLATFORM=rgdsplus-xylem
 
-# Build and zip all three packages under dist/ with SHA-256 sums
+# Build and zip the two packages of a release under dist/ with SHA-256 sums
 make dist-pakrat
 ```
 
